@@ -1,87 +1,91 @@
-# Oslo in a Snow Globe
+# 오슬로, 스노우 글로브 (Oslo, a Snow Globe) — 한글화
 
-[Explore Oslo](https://oslosnowglobe.vercel.app/) · [Start the tour](https://oslosnowglobe.vercel.app/?tour) · [Download the 1080p film](https://github.com/burconsult/oslosnowglobe/releases/download/v1.0.0/Oslo-Winter-Tour.mp4) · [Made by burconsult](https://x.com/burconsult)
+[바로 플레이](https://sigco3111.github.io/oslosnowglobe/) · [그랜드 투어로 시작](https://sigco3111.github.io/oslosnowglobe/?tour) · [원작 저장소](https://github.com/burconsult/oslosnowglobe) · [원작 데모](https://oslosnowglobe.vercel.app/) · 만든 사람 [burconsult](https://x.com/burconsult)
 
-A Norwegian winter in one HTML file. Go inside the glass, catch the blue tram and try the ski jump at Holmenkollen. After dark, give the globe a shake. The snow briefly takes the shape of the rose knitted into the base.
+유리 구슬 속에 담긴 노르웨이의 겨울. HTML 파일 하나로 완결되는 인터랙티브 3D 장면입니다. 유리 안으로 들어가 파란 트램을 타고, 홀멘콜렌 스키점프대에서 날아오르고, 해가 진 뒤 글로브를 흔들어 보세요. 눈송이가 잠깐 동안 받침에 새겨진 셀부 장미 모양으로 모입니다.
 
-![A star made of snow beneath the northern lights, above miniature Oslo](competition/astra/cover.jpg)
+이 저장소는 원작 [burconsult/oslosnowglobe](https://github.com/burconsult/oslosnowglobe)를 한국어로 옮긴 포크입니다. 원작 코드와 장면 구성은 그대로 두고 화면에 나오는 문구와 설명만 한국어로 번역했습니다.
 
-Open [index.html](index.html) in a browser with WebGL 2 and hardware acceleration. The entire scene runs offline. The image above is a frame from the renderer and is only used for sharing.
+![오로라가 비치는 밤의 스노우 글로브](docs/screenshot-night.png)
 
-## A first visit
+![오슬로 오페라 하우스로 들어간 화면](docs/screenshot-opera.png)
 
-Start **Grand tour** for a 63-second trip from the room to the city and back. At any stop, drag to pause and look around. Resume to glide back to the moving camera. The tram driver’s view begins at 0:29, the ski jump at 0:39 and the night finale at 0:57.
+## 한글화 범위
 
-| Control | Key | What to try |
+| 영역 | 내용 |
+| --- | --- |
+| 화면 UI | 하단 바(그랜드 투어·흔들기·명소·트램·스키점프), 조명 버튼(낮·황혼·밤), 오르골·사진 버튼, 안내 문구와 토스트 |
+| 명소 8곳 | 이름과 설명 카드(오페라 하우스, 시청, 아케르스후스 요새, 홀멘콜렌, 왕궁, 뭉크 미술관, 율레그라네, 대성당) |
+| 그랜드 투어 | 구간 이름(오슬로·트릭켄·북극광 등)과 재생 컨트롤 문구 |
+| 스키점프 | 표식 안내, 도약 결과(완벽한 도약·너무 이른 도약·언덕 기록·개인 최고 기록) |
+| 사진·엽서 | 현상 모드 진행 표시, 엽서 인사말 기본값과 버튼 |
+| 문서 | `<title>`, 설명·OG 메타 태그, `lang="ko"` |
+| 서체 | 한국어 시스템 폰트 스택(Pretendard·Apple SD Gothic Neo·맑은 고딕·Noto Sans KR)과 `word-break: keep-all` |
+
+명소 이름은 카드 제목에 한국어, 부제에 원래 노르웨이어 이름을 함께 두었습니다(예: 오슬로 오페라 하우스 / Operahuset · 2008). 유리 받침에 새겨진 `OSLO` 각인, 트램 행선지 표시, 엽서의 `OSLO` 소인은 원작 그대로 두었습니다.
+
+## 처음 둘러보기
+
+**그랜드 투어**를 누르면 방에서 도시로 나갔다 돌아오는 63초 여정이 시작됩니다. 어느 지점에서든 드래그하면 잠시 멈추고 둘러볼 수 있고, 다시 재생하면 움직이는 카메라로 돌아갑니다. 트램 기사 시점은 0:29, 스키점프는 0:39, 야경 피날레는 0:57에 시작합니다.
+
+| 조작 | 키 | 설명 |
 | --- | --- | --- |
-| Grand tour | G | Start the live tour. Use Space to pause or resume and the arrow keys to skip between stops. |
-| Shake | Space | Lift snow from the rooftops. At night, watch it form a Selbu rose. Double-tapping works too. |
-| Places | 1–8 | Choose a landmark or tap it through the glass. Use ← and → to visit the others. |
-| Tram | T | Ride the whole loop. Drag to look through the side windows. |
-| Ski jump | J | Start the run. Tap, press J or hit Space as the marker reaches gold. Try to beat 144 m. |
-| Day, dusk, night | D | Change the light in the room and inside the glass. |
-| Camera | P | Freeze the moment. Save a PNG or write a greeting on a postcard with an Oslo postmark. |
-| Music box | M | Mute or unmute the music box, tram bell and wind. Sound is on by default. |
-| Drag, pinch or scroll | | Orbit the globe and zoom in. |
-| Back | Escape | Close the current view. |
+| 그랜드 투어 | G | 안내 투어를 재생합니다. Space로 멈추거나 다시 재생하고, 방향키로 구간을 건너뜁니다. |
+| 흔들기 | Space | 지붕의 눈을 털어냅니다. 밤에는 눈이 셀부 장미 모양을 이룹니다. 두 번 두드려도 됩니다. |
+| 명소 | 1–8 | 명소를 고르거나 유리 너머로 직접 누릅니다. ← → 로 다른 명소를 봅니다. |
+| 트램 | T | 순환 노선 전체를 달립니다. 드래그하면 옆창 밖을 볼 수 있습니다. |
+| 스키점프 | J | 활주를 시작합니다. 표식이 금색에 닿을 때 누르거나 Space를 누르세요. 144 m 기록에 도전합니다. |
+| 낮·황혼·밤 | D | 방 안과 유리 안의 조명을 바꿉니다. |
+| 카메라 | P | 장면을 멈추고 PNG로 저장하거나, 오슬로 소인이 찍힌 엽서에 인사말을 씁니다. |
+| 오르골 | M | 오르골·트램 종·바람 소리를 끄거나 켭니다. 소리는 기본으로 켜져 있습니다. |
+| 드래그·핀치·스크롤 | | 글로브를 돌리고 확대합니다. |
+| 뒤로 | Escape | 현재 화면을 닫습니다. |
 
-If the browser pauses audio on arrival, use any control or tap the music note to start playback. The clocks follow Oslo time. A ski score stays on the device when local storage is available. Photos and greetings are composed locally. **Develop** progressively traces light through the scene. This can take a while on slower GPUs. The instant photo is available immediately.
+브라우저가 소리를 막으면 아무 조작이나 하거나 음표 버튼을 누르면 재생됩니다. 시계는 오슬로 현지 시간을 따릅니다. 스키점프 최고 기록은 로컬 저장소에 남습니다. 사진과 엽서는 기기 안에서만 만들어집니다. **현상**은 장면을 경로 추적 방식으로 다시 그리는 기능이라 느린 GPU에서는 시간이 걸리고, 즉석 사진은 바로 저장할 수 있습니다.
 
-## Build and test
+## 바로 열리는 화면
 
-Use a recent Node.js release and npm. The checked-in HTML opens without either.
+주소나 파일 경로 뒤에 쿼리를 붙이면 특정 화면에서 시작합니다.
+
+| 쿼리 | 화면 |
+| --- | --- |
+| `?tour` | 처음부터 투어 재생 |
+| `?tour=27` | 트램을 따라가며 기사석으로 진입 |
+| `?tour=39.6` | 시범 점프를 따라가기 |
+| `?tour=57.6` | 오로라 아래로 물러나기 |
+| `?mood=night` | 밤 조명의 글로브에서 시작 |
+| `?place=cityhall&mood=dusk` | 시청으로 바로 이동(황혼) |
+| `?muted` | 소리 없이 시작. M 또는 소리 버튼으로 켭니다. |
+| `?compact` | 그림자·반사·블러 품질을 낮춰 가볍게 실행 |
+
+키보드 순서대로 명소 ID는 `opera`, `cityhall`, `akershus`, `jump`, `palace`, `munch`, `tree`, `cathedral`입니다.
+
+## 빌드와 테스트
+
+최신 Node.js와 npm이 필요합니다. 저장소에 들어 있는 `index.html`은 그것들 없이도 바로 열립니다.
 
 ```sh
 npm ci
-npm run build
-npm test
-npm run test:browser
+npm run build        # src/ 를 하나의 index.html 로 번들
+npm test             # 노드 단위 테스트
+npm run test:browser # 실제 브라우저에서 화면·조작·다운로드 검증
+npm run stage        # 정적 호스팅용 dist/ 준비
 ```
 
-The browser check uses desktop Chrome. Set `CHROME_PATH` to a Chromium executable if needed. It blocks external requests while testing the actual HTML file, including playback, the ski game, landmark navigation, responsive controls, reduced motion and a postcard download.
+브라우저 검사는 데스크톱 Chrome을 사용하며, 필요하면 `CHROME_PATH`로 Chromium 실행 파일을 지정합니다. 검사 중에는 외부 요청을 차단한 채 실제 HTML 파일을 열어 재생, 스키점프, 명소 이동, 반응형 조작, 모션 감소 설정, 엽서 저장까지 확인합니다.
 
-Run `npm run stage` to prepare `dist/` for static hosting. Only the page and the social preview image belong there.
+## 구현 상세
 
-## Direct views
+- **한 파일 번들** — `src/main.js`를 esbuild로 번들하고 `src/style.css`를 압축해 `src/page.html`의 자리표시자에 넣어 `index.html`(약 1 MB) 하나로 만듭니다. three.js, three-mesh-bvh, three-gpu-pathtracer의 MIT 고지는 번들 끝 주석으로 함께 들어갑니다. 빌드 결과물은 외부 요청 없이 오프라인에서 동작합니다.
+- **장면** — three.js r175 기반. 유리 굴절은 스크린 공간 굴절 셰이더로, 오로라와 눈은 절차적 GLSL로 그립니다. 8,000개의 눈송이는 인스턴스 메시 하나로 갱신하며, 흔들면 장미 모양으로 모이도록 유도됩니다.
+- **도시** — 오페라 하우스, 시청, 아케르스후스 요새, 홀멘콜렌, 왕궁, 뭉크 미술관, 대성당, 광장과 항구를 코드로 조립합니다. 시청 탑의 시계는 실제 오슬로 시간을 가리키고, 트램은 정해진 선로를 따라 순환합니다.
+- **투어** — 63초 길이의 타임라인에 11개 구간을 두고, 각 구간마다 카메라 구도를 따로 잡습니다. 구간을 건너뛰어도 트램과 카메라가 같은 위치에서 다시 맞물립니다.
+- **스키점프** — 도약 시점을 표식 위치로 판정해 비거리를 계산하고, 144 m 언덕 기록과 개인 최고 기록을 비교합니다.
+- **사진과 엽서** — 즉석 사진은 현재 프레임을 캡처하고, **현상**은 three-gpu-pathtracer로 경로 추적을 돌려 점진적으로 완성합니다. 엽서는 캡처 해상도 그대로 캔버스에 소인과 인사말을 합성해 내려받습니다.
+- **소리** — 그리그의 «아침 기분»과 «고요한 밤»을 Web Audio로 합성한 오르골, 트램 종, 바람 소리. 오디오 파일은 쓰지 않습니다.
 
-Append a query to the URL or local file path.
+## 원작과 라이선스
 
-| Query | View |
-| --- | --- |
-| `?tour` | Play from the beginning |
-| `?tour=27` | Follow the tram and enter the cab |
-| `?tour=39.6` | Follow a demonstration jump |
-| `?tour=57.6` | Pull back under the northern lights |
-| `?mood=night` | Start at the globe in night lighting |
-| `?place=cityhall&mood=dusk` | Go straight to City Hall |
-| `?muted` | Start quietly. Use M or the sound button to turn audio on. |
-| `?compact` | Reduce the cost of shadows, reflections and blur |
-
-Place IDs in keyboard order are `opera`, `cityhall`, `akershus`, `jump`, `palace`, `munch`, `tree` and `cathedral`.
-
-## Render a film
-
-With Chrome and FFmpeg on the machine, run the following for a silent 1920×1080 MP4.
-
-```sh
-npm run film
-```
-
-To reuse your own AAC track from a local file, pass it as an input. The optional soundtrack is separate from the source package.
-
-```sh
-npm run film -- --audio my-soundtrack.m4a --out oslo-with-audio.mp4
-```
-
-[The renderer](scripts/render.mjs) advances the live scene at a fixed cadence and blends four exposures within each 30 fps frame. It streams lossless PNG frames to FFmpeg, so it needs no frame directory. Try `--samples 1 --seconds 3` for a quick check. Use a new output filename for each run.
-
-## Inside the glass
-
-- [The room](src/room.js) is a procedural panorama calculated with a ray marcher. [A live pass](src/live.js) animates the fire, fairy lights and snow outside. The same room lights the city and reflects in the glass.
-- [The city](src/city.js) is built from geometry, [procedural materials](src/surfaces.js) and [spruces](src/trees.js). The buildings, roof snow, fireplace, table, brass and knitted wool all come from code.
-- [The optical model](src/refract.js) bends apparent positions through the water. [Picking](src/camera.js) bends a pointer ray in the other direction so a tap selects the building under your finger.
-- [The snow](src/snow.js) uses an overhead height map to land 8,000 flakes on roofs and trees. At night 3,800 of them move toward [individual stitches](src/rose.js) with damped springs and then drift away. The same pattern appears on the knitted base and [postcard](src/postcard.js).
-- [The tram](src/tram.js), its headlights and [the camera](src/views.js) follow the same track. [The skier](src/skier.js) moves from a tuck into a V, a staggered landing and a wave after a long jump.
-- [The glass pass](src/globe.js) combines reflection, refraction, shading and depth of field. [Photo mode](src/photo.js) can freeze the scene and use a GPU path tracer.
-
-I built the original globe and room with Opus 5.6 and used GPT-6.3 Astra in Codex for the first film tours. I then worked with Codex to bring the tour inside the globe and build this interactive edition. [Selected project prompts and process notes](competition/astra/prompts.md) document the collaboration. Runtime libraries are Three.js, three-mesh-bvh and three-gpu-pathtracer. Their notices are included in the built page.
+- 원작: [burconsult/oslosnowglobe](https://github.com/burconsult/oslosnowglobe) — 코드와 장면, 설명 문구의 저작권은 원작자에게 있습니다.
+- 원작 저장소에는 별도 LICENSE 파일이 없어 코드 재사용 조건이 명시되어 있지 않습니다. 이 포크는 한국어로 감상할 수 있게 옮긴 결과물이며, 원작자가 내려달라고 요청하면 비공개로 전환합니다.
+- 번들에 포함된 three.js, three-mesh-bvh, three-gpu-pathtracer는 MIT 라이선스이며, 고지는 `index.html` 끝에 그대로 남아 있습니다.
