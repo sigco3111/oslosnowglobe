@@ -73,11 +73,11 @@ export function printCard(out, image, greeting, place, when) {
   const left = rim + w * .009, top = h + rim, r = footer * .391;
   const stampX = w + rim - r * 1.15;
   cancellation(c, stampX, top + footer * .5, r, when);
-  const line = greeting.trim() || 'Greetings from Oslo';
+  const line = greeting.trim() || '오슬로에서 안부 전합니다';
   const width = stampX - r * 2.76 - left;
   c.fillStyle = '#33272a';
   c.textBaseline = 'middle';
-  const font = ' "Iowan Old Style", Baskerville, Georgia, serif';
+  const font = ' "Iowan Old Style", Baskerville, Georgia, "Apple SD Gothic Neo", "Malgun Gothic", serif';
   const size = Math.round(.392 * footer);
   c.font = 'italic ' + size + 'px' + font;
   if (c.measureText(line).width > width) {

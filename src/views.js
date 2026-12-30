@@ -74,17 +74,17 @@ export const DURATION = 63;
 export const TOUR_ORIGIN = 21.6;
 export const TOUR_JUMP = 40.45;
 export const STOPS = [
-  { time: 0, id: 'room', title: 'Oslo' },
+  { time: 0, id: 'room', title: '오슬로' },
   { time: 9, id: 'opera' },
   { time: 13.5, id: 'munch' },
   { time: 18, id: 'akershus' },
   { time: 21.6, id: 'cityhall' },
-  { time: 27, id: 'tram', title: 'Trikken' },
+  { time: 27, id: 'tram', title: '트릭켄 (트램)' },
   { time: 36, id: 'palace' },
   { time: 39.6, id: 'jump' },
   { time: 46.8, id: 'cathedral' },
   { time: 52.2, id: 'tree' },
-  { time: 57.6, id: 'nordlys', title: 'Nordlys' }
+  { time: 57.6, id: 'nordlys', title: '북극광' }
 ];
 export const stopIndex = seconds => STOPS.findLastIndex(stop => stop.time <= seconds);
 

@@ -46,10 +46,10 @@ export function photography(world, ctl, { resize, focus, toast, compact, query }
     glass.photo = null;
     developing = false;
     warm = 0;
-    status.textContent = 'Develop';
+    status.textContent = '현상';
     refine.disabled = false;
     refine.setAttribute('aria-pressed', 'false');
-    refine.title = 'Develop a path-traced photo';
+    refine.title = '패스트레이싱으로 사진 현상';
   }
   refine.onclick = () => {
     if (developing) {
@@ -58,9 +58,9 @@ export function photography(world, ctl, { resize, focus, toast, compact, query }
       return;
     }
     developing = true;
-    status.textContent = 'Preparing…';
+    status.textContent = '준비 중…';
     refine.setAttribute('aria-pressed', 'true');
-    refine.title = 'Return to the instant photo';
+    refine.title = '즉석 사진으로 돌아가기';
   };
 
   function render() {
@@ -92,13 +92,13 @@ export function photography(world, ctl, { resize, focus, toast, compact, query }
       photo.sample();
       const complete = photo.samples >= goal;
       if (photo.samples >= 3) glass.photo = photo.texture;
-      status.textContent = complete ? 'Developed' : 'Tracing ' + Math.floor(photo.samples * 100 / goal) + '%';
+      status.textContent = complete ? '현상 완료' : '추적 ' + Math.floor(photo.samples * 100 / goal) + '%';
       if (moved || complete || warm % 6 === 0) world.render(0);
     } catch (err) {
       console.warn('Path tracing stopped', err);
       finishRefinement();
       world.render(0);
-      toast('Memory is low. You can still save the instant photo.');
+      toast('메모리가 부족합니다. 즉석 사진은 그대로 저장할 수 있습니다.');
     }
   }
   function capture() {
@@ -110,7 +110,7 @@ export function photography(world, ctl, { resize, focus, toast, compact, query }
   }
   function save(image, type) {
     download(image, 'oslo-' + type + '-' + world.mood + '.png', ok => {
-      if (!ok) toast('Couldn’t save the photo. Try a smaller window.');
+      if (!ok) toast('사진을 저장하지 못했습니다. 창을 조금 줄여 보세요.');
     });
   }
   function updateCard() {

@@ -29,7 +29,7 @@ export function grandTour(world, calm, actions) {
         button.style.setProperty('--played', i < index ? '100%' : '0%');
       });
       $('previous').title = labels[Math.max(0, index - 1)];
-      $('next').title = labels[index + 1] ?? 'Return to the globe';
+      $('next').title = labels[index + 1] ?? '글로브로 돌아가기';
     }
     const start = STOPS[index].time, end = STOPS[index + 1]?.time ?? DURATION;
     const fraction = Math.max(0, Math.min(1, (at - start) / (end - start)));
@@ -40,7 +40,7 @@ export function grandTour(world, calm, actions) {
 
   function pause(value) {
     paused = value;
-    const title = paused ? 'Resume tour' : 'Pause tour';
+    const title = paused ? '투어 재생' : '투어 일시정지';
     play.title = title;
     play.setAttribute('aria-label', title);
     play.querySelector('use').setAttribute('href', paused ? '#playIcon' : '#pauseIcon');

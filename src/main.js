@@ -21,7 +21,7 @@ function unavailable() {
   body.classList.remove('ready');
   body.classList.add('failed');
   $('#controls').hidden = true;
-  $('#startup').textContent = 'The interactive globe needs WebGL 2 and hardware acceleration. You can also watch the full tour.';
+  $('#startup').textContent = '이 인터랙티브 글로브는 WebGL 2와 하드웨어 가속이 필요합니다. 전체 투어 영상으로도 감상할 수 있습니다.';
   $('#fallback').hidden = false;
 }
 
@@ -58,7 +58,7 @@ function start() {
   function hint() {
     if (mode !== 'globe' || camera.active || manual) return;
     $('#hint').textContent = world.mood === 'night'
-      ? 'Shake to see the winter star' : 'Drag to turn the globe · Tap a landmark to step inside';
+      ? '흔들면 겨울의 별이 나타납니다' : '드래그해 글로브를 돌리고 · 명소를 누르면 안으로 들어갑니다';
     $('#hint').classList.add('on');
     hintTimer = setTimeout(dismiss, 6600);
   }
@@ -106,7 +106,7 @@ function start() {
     mode = next;
     body.dataset.view = mode;
     $('#back').hidden = mode === 'globe';
-    $('#back span').textContent = mode === 'tour' ? 'Exit tour' : 'Globe';
+    $('#back span').textContent = mode === 'tour' ? '투어 나가기' : '글로브';
     $('#card').hidden = true;
     $('#player').hidden = mode !== 'tour';
     $('#race').hidden = mode !== 'jump';
@@ -151,7 +151,7 @@ function start() {
     time = 49.5;
     rig.setView(tramView(up, time, cam.aspect));
     sound.ding();
-    toast('Drag to look around the tram route');
+    toast('드래그해 트램 노선을 둘러보세요');
   }
   function tram(dt) {
     const view = tramView(up, time, cam.aspect);
@@ -170,7 +170,7 @@ function start() {
     if (camera.active || mode === 'tour' || mode === 'jump') return;
     const night = mode === 'globe' && world.mood === 'night';
     world.shake(force, Math.atan2(cam.position.x, cam.position.z), night);
-    if (++taps === 5) toast('Somewhere in Oslo, a tram is now four minutes late');
+    if (++taps === 5) toast('오슬로 어딘가에서 트램이 4분 늦어졌습니다');
   }
 
   function startJump() {
@@ -230,8 +230,8 @@ function start() {
     dismiss();
     toast('');
     const place = current?.name || (mode === 'tour' && tour.name) ||
-      (mode === 'jump' && 'Holmenkollen') || (mode === 'tram' && 'Trikken');
-    const label = place && place !== 'Oslo' ? place + ' · Oslo' : 'Oslo · Norge';
+      (mode === 'jump' && '홀멘콜렌') || (mode === 'tram' && '트릭켄');
+    const label = place && place !== '오슬로' ? place + ' · 오슬로' : '오슬로 · 노르웨이';
     camera.start(label, mode === 'place' || mode === 'globe' || (mode === 'tour' && tour.paused), develop);
   }
   function stopPhoto() {
@@ -345,7 +345,7 @@ function start() {
     soundButton.hidden = state === 'unavailable';
     soundButton.dataset.audio = state;
     soundButton.setAttribute('aria-pressed', String(state === 'playing'));
-    soundButton.title = state === 'playing' ? 'Mute sound (M)' : 'Play sound (M)';
+    soundButton.title = state === 'playing' ? '소리 끄기 (M)' : '소리 켜기 (M)';
     soundButton.querySelector('span').hidden = !waiting;
     soundButton.querySelector('use').setAttribute('href', state === 'muted' ? '#muted' : '#note');
   }

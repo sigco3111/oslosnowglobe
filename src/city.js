@@ -384,12 +384,12 @@ export function buildCity(root, compact) {
 }
 
 export const PLACES = [
-  { id: 'opera', name: 'Operahuset', en: 'Oslo Opera House, 2008', at: [2.0, .36, 1.98], size: [.97, .55, .9], text: 'Snøhetta drew a marble slope rising out of the fjord. You are allowed to walk on the roof, and everyone does.' },
-  { id: 'cityhall', name: 'Rådhuset', en: 'Oslo City Hall, 1950', at: [-1.5, .95, .5], size: [.9, 1.0, .5], text: 'The Nobel Peace Prize is awarded here every 10 December. The clock on this tower shows the actual time in Oslo.' },
-  { id: 'akershus', name: 'Akershus festning', en: 'Akershus Fortress, begun in the 1290s', at: [.1, .65, 1.95], size: [.65, .5, .6], text: 'For seven centuries, this rock above the harbour has held a castle, a royal residence and a prison. Come here for sunset.' },
-  { id: 'jump', name: 'Holmenkollbakken', en: 'Holmenkollen ski jump', at: [.2, 1.2, -2.8], size: [2.0, 1.75, .5], text: 'Ski jumping has been held on this hill since 1892. The hill record is 144 metres. Choose Ski jump and tap when the marker hits gold.' },
-  { id: 'palace', name: 'Slottet', en: 'The Royal Palace, 1849', at: [-2.72, .7, -1.2], size: [.95, .6, .45], text: 'There is no fence around the palace park. In winter people cut straight through it on the way to work.' },
-  { id: 'munch', name: 'MUNCH', en: 'Munch Museum, 2021', at: [3.52, .68, 1.34], size: [.4, .75, .4], text: 'Thirteen floors for the art Edvard Munch left to his city. The top leans forward as if to look at the fjord.' },
-  { id: 'tree', name: 'Julegrana', en: 'The Christmas tree', at: [.1, .75, .1], size: [.4, .7, .4], text: 'White lights only, as custom has it. Oslo has also sent a spruce to London every Christmas since 1947.' },
-  { id: 'cathedral', name: 'Domkirken', en: 'Oslo Cathedral, 1697', at: [.8, .76, -.62], size: [.5, .8, .35], text: 'The brick cathedral at Stortorvet, with its green copper spire. Trams have circled this square for generations.' },
+  { id: 'opera', name: '오슬로 오페라 하우스', en: 'Operahuset · 2008', at: [2.0, .36, 1.98], size: [.97, .55, .9], text: '스노헤타가 설계한 대리석 경사면이 피오르에서 솟아오릅니다. 지붕 위를 걸어도 되고, 실제로 모두가 그렇게 합니다.' },
+  { id: 'cityhall', name: '오슬로 시청', en: 'Rådhuset · 1950', at: [-1.5, .95, .5], size: [.9, 1.0, .5], text: '매년 12월 10일 노벨 평화상이 이곳에서 수여됩니다. 이 탑의 시계는 오슬로의 실제 시간을 가리킵니다.' },
+  { id: 'akershus', name: '아케르스후스 요새', en: 'Akershus festning · 1290년대', at: [.1, .65, 1.95], size: [.65, .5, .6], text: '700년 동안 이 항구 위 바위에는 성과 왕궁, 감옥이 들어서 있었습니다. 해 질 무렵에 오면 좋습니다.' },
+  { id: 'jump', name: '홀멘콜렌 스키점프대', en: 'Holmenkollbakken', at: [.2, 1.2, -2.8], size: [2.0, 1.75, .5], text: '1892년부터 이 언덕에서 스키점프가 열렸습니다. 언덕 기록은 144미터입니다. 스키점프를 골라 표식이 금색에 닿을 때 누르세요.' },
+  { id: 'palace', name: '왕궁', en: 'Slottet · 1849', at: [-2.72, .7, -1.2], size: [.95, .6, .45], text: '왕궁 공원에는 울타리가 없습니다. 겨울이면 사람들이 출근길에 이 공원을 가로질러 갑니다.' },
+  { id: 'munch', name: '뭉크 미술관', en: 'MUNCH · 2021', at: [3.52, .68, 1.34], size: [.4, .75, .4], text: '에드바르 뭉크가 도시에 남긴 예술을 담은 13개 층. 꼭대기는 피오르를 들여다보듯 앞으로 기울어 있습니다.' },
+  { id: 'tree', name: '율레그라네', en: 'Julegrana · 크리스마스트리', at: [.1, .75, .1], size: [.4, .7, .4], text: '관례대로 흰 불빛만 씁니다. 오슬로는 1947년부터 해마다 크리스마스에 런던으로 전나무를 보내고 있습니다.' },
+  { id: 'cathedral', name: '오슬로 대성당', en: 'Domkirken · 1697', at: [.8, .76, -.62], size: [.5, .8, .35], text: '스토르토르게 광장의 벽돌 성당과 청록빛 구리 첨탑. 트램이 여러 세대에 걸쳐 이 광장을 돌아왔습니다.' },
 ];

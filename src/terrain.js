@@ -105,7 +105,7 @@ export function buildWater(compact) {
   const w = new Reflector(new THREE.RingGeometry(.001, 4.47, 160, 40), {
     textureWidth: compact ? 512 : 1024, textureHeight: compact ? 512 : 1024, multisample: compact ? 0 : 4,
     shader: {
-      name: 'Fjord',
+      name: '피오르',
       uniforms: { color: { value: null }, tDiffuse: { value: null }, textureMatrix: { value: null }, uT: { value: 0 }, deep: { value: new THREE.Color() }, lensC: { value: null }, lensK: { value: 0 } },
       vertexShader: LENS + `uniform mat4 textureMatrix; varying vec4 vUv; varying vec2 p; varying vec3 vW;
         void main(){ p = vec2(position.x,-position.y); vUv = textureMatrix*vec4(position,1.); vW=(modelMatrix*vec4(position,1.)).xyz; gl_Position = projectionMatrix*viewMatrix*vec4(apparent(vW),1.); }`,

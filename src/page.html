@@ -1,18 +1,18 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#171218">
-<title>Oslo, a snow globe</title>
-<meta name="description" content="Shake the snow from Oslo’s rooftops, ride the blue tram and jump at Holmenkollen. An interactive Norwegian winter made entirely in code.">
-<meta property="og:title" content="Oslo, a snow globe">
-<meta property="og:description" content="Ride the tram, launch from Holmenkollen and shake the globe to reveal a winter star.">
+<title>오슬로, 스노우 글로브</title>
+<meta name="description" content="오슬로의 지붕에서 눈을 흔들어 내리고, 파란 트램을 타고, 홀멘콜렌에서 점프하세요. 코드만으로 만든 인터랙티브 노르웨이의 겨울.">
+<meta property="og:title" content="오슬로, 스노우 글로브">
+<meta property="og:description" content="트램을 타고, 홀멘콜렌에서 날아오르고, 글로브를 흔들어 겨울의 별을 꺼내 보세요.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://oslosnowglobe.vercel.app/cover.jpg">
 <meta property="og:image:width" content="1920">
 <meta property="og:image:height" content="1080">
-<meta property="og:image:alt" content="A bright eight-pointed star made of snow above miniature Oslo under the northern lights.">
+<meta property="og:image:alt" content="오로라 아래 미니어처 오슬로 위로 눈으로 만들어진 밝은 여덟 갈래 별.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:creator" content="@burconsult">
 <meta name="author" content="burconsult">
@@ -49,29 +49,29 @@
 <section id="intro" role="status">
   <svg class="rose"><use href="#roseIcon"/></svg>
   <h1>Oslo</h1>
-  <p id="startup">Lighting the windows…</p>
+  <p id="startup">창문에 불을 켜는 중…</p>
   <div id="fallback" hidden>
-    <button onclick="location.reload()">Try again</button>
-    <a href="https://github.com/burconsult/oslosnowglobe/releases/download/v1.0.0/Oslo-Winter-Tour.mp4" target="_blank" rel="noopener noreferrer">Download the 1080p film</a>
+    <button onclick="location.reload()">다시 시도</button>
+    <a href="https://github.com/burconsult/oslosnowglobe/releases/download/v1.0.0/Oslo-Winter-Tour.mp4" target="_blank" rel="noopener noreferrer">1080p 영상 내려받기</a>
   </div>
-  <noscript>Turn on JavaScript to explore the globe.</noscript>
+  <noscript>글로브를 둘러보려면 JavaScript를 켜 주세요.</noscript>
 </section>
 
 <main id="controls" hidden>
   <header>
     <div class="identity">
       <svg class="rose"><use href="#roseIcon"/></svg>
-      <span>Oslo</span><time id="clock" title="Local time in Oslo"></time>
+      <span>오슬로</span><time id="clock" title="오슬로 현지 시간"></time>
     </div>
-    <button id="back" class="glass" hidden><svg><use href="#backIcon"/></svg><span>Globe</span></button>
+    <button id="back" class="glass" hidden><svg><use href="#backIcon"/></svg><span>글로브</span></button>
     <div id="tools">
-      <div class="glass" id="moods" role="group" aria-label="Light">
-        <button data-mood="day" aria-label="Day" title="Day"><svg><use href="#sun"/></svg><span>Day</span></button>
-        <button data-mood="dusk" aria-label="Dusk" title="Dusk"><svg><use href="#sunset"/></svg><span>Dusk</span></button>
-        <button data-mood="night" aria-label="Night" title="Night"><svg><use href="#moon"/></svg><span>Night</span></button>
+      <div class="glass" id="moods" role="group" aria-label="조명">
+        <button data-mood="day" aria-label="낮" title="낮"><svg><use href="#sun"/></svg><span>낮</span></button>
+        <button data-mood="dusk" aria-label="황혼" title="황혼"><svg><use href="#sunset"/></svg><span>황혼</span></button>
+        <button data-mood="night" aria-label="밤" title="밤"><svg><use href="#moon"/></svg><span>밤</span></button>
       </div>
-      <button class="round glass" id="sound" aria-label="Music box" aria-pressed="true" title="Mute sound (M)"><svg><use href="#note"/></svg><span hidden>Play sound</span></button>
-      <button class="round glass" id="photo" aria-label="Take a photo" title="Take a photo (P)"><svg><use href="#camera"/></svg></button>
+      <button class="round glass" id="sound" aria-label="오르골" aria-pressed="true" title="소리 끄기 (M)"><svg><use href="#note"/></svg><span hidden>소리 켜기</span></button>
+      <button class="round glass" id="photo" aria-label="사진 찍기" title="사진 찍기 (P)"><svg><use href="#camera"/></svg></button>
     </div>
   </header>
   <div id="toast" role="status"></div>
@@ -80,62 +80,62 @@
 
   <section id="card" hidden aria-live="polite">
     <div><h2></h2><div id="placeArrows" class="glass">
-      <button id="prevPlace" aria-label="Previous landmark"><svg><use href="#prevIcon"/></svg></button>
-      <button id="nextPlace" aria-label="Next landmark"><svg><use href="#nextIcon"/></svg></button>
+      <button id="prevPlace" aria-label="이전 명소"><svg><use href="#prevIcon"/></svg></button>
+      <button id="nextPlace" aria-label="다음 명소"><svg><use href="#nextIcon"/></svg></button>
     </div></div>
     <h3></h3><p></p>
   </section>
 
-  <nav class="bar glass" aria-label="Explore Oslo">
-    <button id="tour" class="primary" title="Start tour (G)"><svg><use href="#playIcon"/></svg><span>Grand tour</span></button>
-    <button id="shake" title="Shake the globe (Space)"><svg><use href="#flake"/></svg><span>Shake</span></button>
-    <button id="places" aria-haspopup="dialog" title="Visit a landmark"><svg><use href="#map"/></svg><span>Places</span></button>
-    <button id="ride" aria-pressed="false" title="Ride the tram (T)"><svg><use href="#tram"/></svg><span>Tram</span></button>
-    <button id="jump" title="Ski jump (J)"><svg><use href="#hill"/></svg><span>Ski jump</span></button>
+  <nav class="bar glass" aria-label="오슬로 둘러보기">
+    <button id="tour" class="primary" title="그랜드 투어 시작 (G)"><svg><use href="#playIcon"/></svg><span>그랜드 투어</span></button>
+    <button id="shake" title="스노우 글로브 흔들기 (Space)"><svg><use href="#flake"/></svg><span>흔들기</span></button>
+    <button id="places" aria-haspopup="dialog" title="명소 둘러보기"><svg><use href="#map"/></svg><span>명소</span></button>
+    <button id="ride" aria-pressed="false" title="트램 타기 (T)"><svg><use href="#tram"/></svg><span>트램</span></button>
+    <button id="jump" title="스키점프 (J)"><svg><use href="#hill"/></svg><span>스키점프</span></button>
   </nav>
 
-  <section id="player" class="glass" hidden aria-label="Grand tour">
-    <button id="play" class="round primary" aria-label="Pause tour"><svg><use href="#pauseIcon"/></svg></button>
+  <section id="player" class="glass" hidden aria-label="그랜드 투어">
+    <button id="play" class="round primary" aria-label="투어 일시정지"><svg><use href="#pauseIcon"/></svg></button>
     <div class="track"><div class="tourLabel"><strong id="stopName" aria-live="polite"></strong><time id="elapsed"></time></div>
-      <div id="chapters" role="group" aria-label="Tour stops"></div>
+      <div id="chapters" role="group" aria-label="투어 구간"></div>
     </div>
-    <button id="previous" aria-label="Previous stop"><svg><use href="#prevIcon"/></svg></button>
-    <button id="next" aria-label="Next stop"><svg><use href="#nextIcon"/></svg></button>
+    <button id="previous" aria-label="이전 구간"><svg><use href="#prevIcon"/></svg></button>
+    <button id="next" aria-label="다음 구간"><svg><use href="#nextIcon"/></svg></button>
   </section>
 
   <footer id="credits">
-    <a id="creator" href="https://x.com/burconsult" target="_blank" rel="noopener noreferrer" aria-label="Made by burconsult on X"><span>Made by <strong>burconsult</strong></span><svg aria-hidden="true"><use href="#external"/></svg></a>
-    <a id="source" href="https://github.com/burconsult/oslosnowglobe" target="_blank" rel="noopener noreferrer" aria-label="View source on GitHub"><svg aria-hidden="true"><use href="#code"/></svg>GitHub<svg aria-hidden="true"><use href="#external"/></svg></a>
+    <a id="creator" href="https://x.com/burconsult" target="_blank" rel="noopener noreferrer" aria-label="burconsult의 X"><span>만든 사람 <strong>burconsult</strong></span><svg aria-hidden="true"><use href="#external"/></svg></a>
+    <a id="source" href="https://github.com/burconsult/oslosnowglobe" target="_blank" rel="noopener noreferrer" aria-label="GitHub에서 소스 보기"><svg aria-hidden="true"><use href="#code"/></svg>GitHub<svg aria-hidden="true"><use href="#external"/></svg></a>
   </footer>
 
-  <section id="race" class="glass" hidden aria-label="Holmenkollen ski jump">
+  <section id="race" class="glass" hidden aria-label="홀멘콜렌 스키점프">
     <div class="track"><strong id="cue" role="status"></strong>
       <div id="meter"><i></i><div></div></div><small id="best"></small>
     </div>
-    <button id="takeoff" class="primary">Jump</button>
+    <button id="takeoff" class="primary">점프</button>
   </section>
 
   <dialog id="atlas" class="glass" aria-labelledby="atlasTitle">
-    <div class="heading"><h2 id="atlasTitle">Explore Oslo</h2>
-      <button id="closeAtlas" aria-label="Close landmarks"><svg><use href="#cross"/></svg></button></div>
+    <div class="heading"><h2 id="atlasTitle">오슬로 둘러보기</h2>
+      <button id="closeAtlas" aria-label="명소 목록 닫기"><svg><use href="#cross"/></svg></button></div>
     <div id="landmarks"></div>
   </dialog>
 
-  <section id="develop" hidden aria-label="Photography">
-    <button id="live" class="glass"><svg><use href="#backIcon"/></svg>Back</button>
+  <section id="develop" hidden aria-label="사진">
+    <button id="live" class="glass"><svg><use href="#backIcon"/></svg>뒤로</button>
     <div class="tools glass">
-      <button id="refine" title="Trace the light through the scene"><svg><use href="#sun"/></svg><b>Develop</b></button>
-      <button id="postcard"><svg><use href="#post"/></svg>Postcard</button>
-      <button id="save" class="primary"><svg><use href="#saveIcon"/></svg>Save photo</button>
+      <button id="refine" title="장면을 통과하는 빛을 추적합니다"><svg><use href="#sun"/></svg><b>현상</b></button>
+      <button id="postcard"><svg><use href="#post"/></svg>엽서</button>
+      <button id="save" class="primary"><svg><use href="#saveIcon"/></svg>사진 저장</button>
     </div>
   </section>
 
-  <dialog id="paper" aria-label="Your postcard">
+  <dialog id="paper" aria-label="엽서">
     <canvas id="print"></canvas>
     <div class="glass">
-      <button id="closePrint" aria-label="Back to photo"><svg><use href="#backIcon"/></svg></button>
-      <input id="greeting" placeholder="Greetings from Oslo" aria-label="Postcard greeting" maxlength="48" autocomplete="off">
-      <button class="primary" id="sendPrint" aria-label="Save postcard"><svg><use href="#saveIcon"/></svg><span>Save postcard</span></button>
+      <button id="closePrint" aria-label="사진으로 돌아가기"><svg><use href="#backIcon"/></svg></button>
+      <input id="greeting" placeholder="오슬로에서 안부 전합니다" aria-label="엽서 인사말" maxlength="48" autocomplete="off">
+      <button class="primary" id="sendPrint" aria-label="엽서 저장"><svg><use href="#saveIcon"/></svg><span>엽서 저장</span></button>
     </div>
   </dialog>
 </main>
